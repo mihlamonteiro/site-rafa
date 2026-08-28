@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Montserrat } from "next/font/google";
+import ScrollReveal from "./ScrollReveal";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "700"],
 });
 
 const geistMono = Geist_Mono({
@@ -13,17 +15,57 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Rafaella Santana | Psicóloga em Recife",
+  metadataBase: new URL("https://psirafaellasantana.com.br"),
+  title:
+    "Rafaella Santana | Psicóloga em Recife para adolescentes, adultos e idosos",
   description:
-    "Psicoterapia para adultos em Recife, com atendimento online e presencial. Agende sua primeira conversa pelo WhatsApp.",
+    "Psicóloga clínica em Recife, com atendimento presencial e online para adolescentes, adultos e idosos. Terapia Cognitivo-Comportamental na Clínica Luciano Viana.",
+  keywords: [
+    "psicóloga em Recife",
+    "psicóloga Recife",
+    "psicóloga para adolescentes Recife",
+    "psicóloga para adultos Recife",
+    "psicóloga clínica Recife",
+    "terapia cognitivo comportamental Recife",
+    "TCC Recife",
+    "atendimento psicológico Recife",
+    "psicoterapia Recife",
+    "Clínica Luciano Viana",
+    "RioMar Trade Center",
+  ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
+    title:
+      "Rafaella Santana | Psicóloga em Recife para adolescentes, adultos e idosos",
+    description:
+      "Atendimento psicológico acolhedor em Recife, online e presencial, com orientação pela Terapia Cognitivo-Comportamental.",
+    type: "website",
+    locale: "pt_BR",
+    url: "/",
+    images: ["/rafaella-reference.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
     title: "Rafaella Santana | Psicóloga em Recife",
     description:
-      "Atendimento psicológico acolhedor em Recife, online e presencial.",
-    images: ["/rafaella-reference.jpeg"],
+      "Psicóloga clínica em Recife com atendimento presencial e online para adolescentes, adultos e idosos.",
+    images: ["/rafaella-reference.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   icons: {
-    icon: "/favicon.svg",
+    icon: "/LOGO S FUNDO6.png",
     shortcut: "/favicon.svg",
   },
 };
@@ -36,9 +78,10 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${montserrat.variable} ${geistMono.variable} antialiased`}
       >
         {children}
+        <ScrollReveal />
       </body>
     </html>
   );

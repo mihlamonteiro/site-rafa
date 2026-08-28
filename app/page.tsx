@@ -1,5 +1,47 @@
 const whatsappUrl =
-  "https://wa.me/5581999999999?text=Ol%C3%A1%2C%20Rafaella.%20Encontrei%20seu%20site%20e%20gostaria%20de%20saber%20sobre%20psicoterapia.";
+  "https://wa.me/5581999253071?text=Ol%C3%A1%2C%20Rafaella.%20Encontrei%20seu%20site%20e%20gostaria%20de%20saber%20sobre%20psicoterapia.";
+const instagramUrl = "https://www.instagram.com/psi_rafaellasantana/";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://psirafaellasantana.com.br/#psicologa",
+  name: "Rafaella Santana Psicóloga",
+  alternateName: "Rafaella Santana | Psicóloga em Recife",
+  description:
+    "Psicóloga clínica em Recife, com atendimento psicológico presencial e online para adolescentes, adultos e idosos. Atuação orientada pela Terapia Cognitivo-Comportamental.",
+  image: "https://psirafaellasantana.com.br/rafaella-reference.jpg",
+  url: "https://psirafaellasantana.com.br",
+  telephone: "+55 81 99925-3071",
+  priceRange: "$$",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "RioMar Trade Center, Torre 4, sala 508",
+    addressLocality: "Recife",
+    addressRegion: "PE",
+    addressCountry: "BR",
+  },
+  areaServed: [
+    {
+      "@type": "City",
+      name: "Recife",
+    },
+    {
+      "@type": "AdministrativeArea",
+      name: "Pernambuco",
+    },
+  ],
+  knowsAbout: [
+    "Psicologia clínica",
+    "Terapia Cognitivo-Comportamental",
+    "Psicoterapia para adolescentes",
+    "Psicoterapia para adultos",
+    "Atendimento psicológico para idosos",
+    "Ansiedade",
+    "Autoconhecimento",
+  ],
+  sameAs: [instagramUrl],
+};
 
 const steps = [
   {
@@ -28,49 +70,74 @@ const concerns = [
 
 const faqs = [
   {
-    question: "Atende presencialmente em Recife?",
+    question: "Onde acontecem os atendimentos?",
     answer:
-      "Sim. O site foi pensado para pessoas que procuram psicóloga em Recife, com possibilidade de atendimento presencial e também online.",
+      "Os atendimentos presenciais acontecem em Recife, na Clínica Luciano Viana, no RioMar Trade Center – Torre 4, sala 508, em um espaço pensado para oferecer conforto, privacidade e acolhimento durante o processo terapêutico.",
   },
   {
     question: "Como começo a terapia?",
     answer:
-      "O primeiro passo é mandar uma mensagem pelo WhatsApp. A partir daí, você recebe orientação sobre disponibilidade, valores e formato das sessões.",
+      "Tudo começa quando você se sentir pronto para dar esse primeiro passo. Você pode entrar em contato comigo pelo WhatsApp. Por lá, conversamos um pouquinho sobre o que você está buscando, tiramos suas dúvidas e eu explico como funciona o processo terapêutico. Se fizer sentido para você, marcamos nossa primeira sessão, seja on-line ou presencial.",
   },
   {
-    question: "A terapia online funciona?",
+    question: "Como funciona a terapia on-line?",
     answer:
-      "Para muitas pessoas, sim. Ela pode ser uma alternativa prática e cuidadosa quando a rotina, distância ou deslocamento dificultam o presencial.",
+      "A terapia on-line acontece de forma segura e acolhedora, de onde você estiver, inclusive se você busca uma psicóloga em Recife mas prefere atendimento remoto. Por meio de encontros virtuais pelo Google meet, você terá um espaço de escuta, cuidado e troca, com a mesma atenção e sigilo dos atendimentos presenciais.",
+  },
+    {
+    question: "Para quem é a terapia?",
+    answer:
+      "A terapia é para quem deseja se compreender, cuidar de si e atravessar os desafios da vida com mais consciência. Atendo adolescentes, adultos e idosos, acolhendo diferentes histórias, momentos e necessidades.",
   },
 ];
 
 export default function Home() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <section className="hero" id="inicio">
+        <div className="scrap-decor" aria-hidden="true">
+          <span className="hero-scribble hero-scribble-one" />
+          <span className="hero-scribble hero-scribble-two" />
+          <span className="leaf-doodle" />
+          <span className="mini-triangle" />
+        </div>
         <nav className="topbar" aria-label="Navegação principal">
           <a className="brand" href="#inicio" aria-label="Início">
             <span>Rafaella Santana</span>
-            <small>Psicóloga em Recife</small>
+            <small>Psicóloga | CRP 02/32919</small>
           </a>
           <div className="navlinks">
             <a href="#processo">Processo</a>
             <a href="#atendimento">Atendimento</a>
             <a href="#duvidas">Dúvidas</a>
           </div>
-          <a className="nav-cta" href={whatsappUrl}>
-            WhatsApp
-          </a>
+          <div className="nav-actions">
+            <a className="nav-cta nav-instagram" href={instagramUrl}>
+              Instagram
+            </a>
+            <a className="nav-cta" href={whatsappUrl}>
+              WhatsApp
+            </a>
+          </div>
         </nav>
 
         <div className="hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">Psicóloga Rafaella Santana · CRP 02/32919</p>
-            <h1>Psicoterapia em Recife para quem precisa se escutar com calma.</h1>
+            <p className="eyebrow">Psicóloga <strong>Rafaella Santana</strong> | CRP: 02/32919</p>
+            <h1>
+              <span className="hello-title">Oie, eu sou</span>
+              <span className="rafaella-title">Rafaella!</span>
+              <span className="paper-strip clinical-strip">psicóloga clínica.</span>
+            </h1>
             <p className="lead">
-              Atendimento psicológico acolhedor para adultos que vivem ansiedade,
-              mudanças, relações difíceis ou querem construir uma forma mais leve de
-              estar consigo.
+              Psicóloga em Recife com atendimento psicológico acolhedor para
+              adolescentes, adultos e idosos que vivem ansiedade, mudanças,
+              relações difíceis ou querem construir uma forma mais leve de estar
+              consigo.
             </p>
             <div className="hero-actions">
               <a className="primary-button" href={whatsappUrl}>
@@ -91,44 +158,80 @@ export default function Home() {
               </div>
               <div>
                 <dt>Público</dt>
-                <dd>Adultos</dd>
+                <dd>Adolescentes, adultos e idosos</dd>
               </div>
             </dl>
+            <div className="mini-collage" aria-hidden="true">
+              <span>acolhimento</span>
+              <span>escuta</span>
+              <span>vínculo</span>
+            </div>
+            <p className="hero-handle">@psi_rafaellasantana</p>
           </div>
 
-          <div className="hero-art" aria-label="Retrato editorial da psicóloga">
+          <div className="hero-art" aria-label="Retrato em estética scrapbook">
+            <div className="flower-shape" aria-hidden="true" />
             <div className="photo-card">
+              <span className="tape tape-one" aria-hidden="true" />
+              <span className="tape tape-two" aria-hidden="true" />
               <img
-                src="/rafaella-reference.jpeg"
+                src="/rafaella-reference.jpg"
                 alt="Psicóloga Rafaella Santana sorrindo em uma composição editorial acolhedora"
               />
             </div>
             <div className="star-shape" aria-hidden="true" />
-            <div className="note-card">
-              <span>Primeiro passo</span>
-              <strong>Tudo começa no WhatsApp.</strong>
-            </div>
           </div>
         </div>
       </section>
 
-      <section className="section intro" id="atendimento">
-        <div>
-          <p className="eyebrow">Atendimento psicológico</p>
-          <h2>Um espaço para organizar o que está pesado por dentro.</h2>
+      <section className="section about" id="sobre">
+        <div className="about-photo-wrap">
+          <span className="about-tape" aria-hidden="true" />
+          <img
+            src="/rafaella-sobre-mim.jpeg"
+            alt="Rafaella Santana sentada em seu consultório"
+          />
         </div>
-        <p>
-          Procurar terapia não precisa significar ter todas as respostas. Às
-          vezes, o começo é só perceber que algo pede cuidado. Nas sessões, você
-          encontra uma escuta ética, humana e respeitosa para falar do que sente,
-          do que repete e do que deseja transformar.
-        </p>
+        <div className="about-copy">
+          <p className="eyebrow">Sobre mim</p>
+          <h2>
+            <span className="headline-strip">Quem sou eu?</span>
+          </h2>
+          <p>
+            Sou Rafaella Santana, psicóloga formada pela Faculdade Pernambucana
+            de Saúde e psicóloga clínica em Recife. Escolhi a Psicologia porque
+            acredito na palavra como lugar de cuidado e em uma prática ética,
+            política e social, que reconhece cada pessoa para além.
+          </p>
+          <p>
+            Busco transformar a terapia em um espaço de escuta, acolhimento e
+            construção, onde você possa se sentir à vontade para olhar para sua
+            história, compreender o que vive e construir novos caminhos.
+          </p>
+          <p>
+            Minha atuação é orientada pela Terapia Cognitivo-Comportamental
+            (TCC) em Recife, uma abordagem que busca compreender a relação entre
+            pensamentos, emoções e comportamentos, ajudando você a desenvolver
+            formas mais saudáveis e conscientes de lidar com as situações da
+            vida.
+          </p>
+          <p>
+            Atualmente estou na área clínica, pois acredito que a terapia pode
+            ser um espaço para construir uma vida que faça sentido para você e
+            mais próxima de quem você é, do que valoriza e daquilo que deseja
+            viver.
+          </p>
+        </div>
       </section>
 
-      <section className="section concerns">
+      <section className="section concerns" id="atendimento">
+        <span className="section-sticker sticker-star" aria-hidden="true" />
         <div className="section-heading">
           <p className="eyebrow">Demandas frequentes</p>
-          <h2>Motivos que podem trazer você até a terapia</h2>
+          <h2>
+            <span className="scrap-heading">Motivos</span>
+            <span className="paper-strip small">que podem trazer você até a terapia</span>
+          </h2>
         </div>
         <div className="concern-grid">
           {concerns.map((item) => (
@@ -143,7 +246,10 @@ export default function Home() {
       <section className="section process" id="processo">
         <div className="section-heading">
           <p className="eyebrow">Como funciona</p>
-          <h2>Do primeiro contato à primeira sessão</h2>
+          <h2>
+            <span className="scrap-heading">Do primeiro contato</span>
+            <span className="paper-strip small">à primeira sessão</span>
+          </h2>
         </div>
         <div className="step-list">
           {steps.map((step) => (
@@ -157,9 +263,10 @@ export default function Home() {
       </section>
 
       <section className="quote-band">
+        <span className="quote-tape" aria-hidden="true" />
+        <span className="quote-doodle" aria-hidden="true" />
         <p>
-          “A terapia pode ser um lugar para respirar, nomear o que acontece e
-          construir outros caminhos sem pressa.”
+          “Acredito que toda mudança começa quando alguém encontra um espaço para ser verdadeiramente compreendido.”
         </p>
       </section>
 
