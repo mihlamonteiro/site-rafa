@@ -1,47 +1,5 @@
 const whatsappUrl =
-  "https://wa.me/5581999253071?text=Ol%C3%A1%2C%20Rafaella.%20Encontrei%20seu%20site%20e%20gostaria%20de%20saber%20sobre%20psicoterapia.";
-const instagramUrl = "https://www.instagram.com/psi_rafaellasantana/";
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": "https://psirafaellasantana.com.br/#psicologa",
-  name: "Rafaella Santana Psicóloga",
-  alternateName: "Rafaella Santana | Psicóloga em Recife",
-  description:
-    "Psicóloga clínica em Recife, com atendimento psicológico presencial e online para adolescentes, adultos e idosos. Atuação orientada pela Terapia Cognitivo-Comportamental.",
-  image: "https://psirafaellasantana.com.br/rafaella-reference.jpg",
-  url: "https://psirafaellasantana.com.br",
-  telephone: "+55 81 99925-3071",
-  priceRange: "$$",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "RioMar Trade Center, Torre 4, sala 508",
-    addressLocality: "Recife",
-    addressRegion: "PE",
-    addressCountry: "BR",
-  },
-  areaServed: [
-    {
-      "@type": "City",
-      name: "Recife",
-    },
-    {
-      "@type": "AdministrativeArea",
-      name: "Pernambuco",
-    },
-  ],
-  knowsAbout: [
-    "Psicologia clínica",
-    "Terapia Cognitivo-Comportamental",
-    "Psicoterapia para adolescentes",
-    "Psicoterapia para adultos",
-    "Atendimento psicológico para idosos",
-    "Ansiedade",
-    "Autoconhecimento",
-  ],
-  sameAs: [instagramUrl],
-};
+  "https://wa.me/5581999253071?text=Ol%C3%A1%2C%20Rafaella.%20Encontrei%20seu%20site%20e%20gostaria%20de%20marcar%20uma%20consulta%20de%20terapia.";
 
 const steps = [
   {
@@ -72,7 +30,7 @@ const faqs = [
   {
     question: "Onde acontecem os atendimentos?",
     answer:
-      "Os atendimentos presenciais acontecem em Recife, na Clínica Luciano Viana, no RioMar Trade Center – Torre 4, sala 508, em um espaço pensado para oferecer conforto, privacidade e acolhimento durante o processo terapêutico.",
+      "Os atendimentos presenciais acontecem na Clínica Luciano Viana, no RioMar Trade Center – Torre 4, sala 508, em um espaço pensado para oferecer conforto, privacidade e acolhimento durante o processo terapêutico.",
   },
   {
     question: "Como começo a terapia?",
@@ -82,7 +40,7 @@ const faqs = [
   {
     question: "Como funciona a terapia on-line?",
     answer:
-      "A terapia on-line acontece de forma segura e acolhedora, de onde você estiver, inclusive se você busca uma psicóloga em Recife mas prefere atendimento remoto. Por meio de encontros virtuais pelo Google meet, você terá um espaço de escuta, cuidado e troca, com a mesma atenção e sigilo dos atendimentos presenciais.",
+      "A terapia on-line acontece de forma segura e acolhedora, de onde você estiver. Por meio de encontros virtuais pelo Google meet. Você terá um espaço de escuta, cuidado e troca, com a mesma atenção e sigilo dos atendimentos presenciais.",
   },
     {
     question: "Para quem é a terapia?",
@@ -94,10 +52,6 @@ const faqs = [
 export default function Home() {
   return (
     <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
       <section className="hero" id="inicio">
         <div className="scrap-decor" aria-hidden="true">
           <span className="hero-scribble hero-scribble-one" />
@@ -115,14 +69,9 @@ export default function Home() {
             <a href="#atendimento">Atendimento</a>
             <a href="#duvidas">Dúvidas</a>
           </div>
-          <div className="nav-actions">
-            <a className="nav-cta nav-instagram" href={instagramUrl}>
-              Instagram
-            </a>
-            <a className="nav-cta" href={whatsappUrl}>
-              WhatsApp
-            </a>
-          </div>
+          <a className="nav-cta" href={whatsappUrl}>
+            WhatsApp
+          </a>
         </nav>
 
         <div className="hero-grid">
@@ -134,10 +83,9 @@ export default function Home() {
               <span className="paper-strip clinical-strip">psicóloga clínica.</span>
             </h1>
             <p className="lead">
-              Psicóloga em Recife com atendimento psicológico acolhedor para
-              adolescentes, adultos e idosos que vivem ansiedade, mudanças,
-              relações difíceis ou querem construir uma forma mais leve de estar
-              consigo.
+              Atendimento psicológico acolhedor para adultos que vivem ansiedade,
+              mudanças, relações difíceis ou querem construir uma forma mais leve de
+              estar consigo.
             </p>
             <div className="hero-actions">
               <a className="primary-button" href={whatsappUrl}>
@@ -158,7 +106,7 @@ export default function Home() {
               </div>
               <div>
                 <dt>Público</dt>
-                <dd>Adolescentes, adultos e idosos</dd>
+                <dd>Adultos</dd>
               </div>
             </dl>
             <div className="mini-collage" aria-hidden="true">
@@ -184,47 +132,25 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section about" id="sobre">
-        <div className="about-photo-wrap">
-          <span className="about-tape" aria-hidden="true" />
-          <img
-            src="/rafaella-sobre-mim.jpeg"
-            alt="Rafaella Santana sentada em seu consultório"
-          />
-        </div>
-        <div className="about-copy">
-          <p className="eyebrow">Sobre mim</p>
+      <section className="section intro" id="atendimento">
+        <span className="section-sticker sticker-flower" aria-hidden="true" />
+        <div>
+          <p className="eyebrow">Atendimento psicológico</p>
           <h2>
-            <span className="headline-strip">Quem sou eu?</span>
+            <span className="headline-strip">Um espaço</span>
+            para organizar
+            <mark> o que está pesado por dentro.</mark>
           </h2>
-          <p>
-            Sou Rafaella Santana, psicóloga formada pela Faculdade Pernambucana
-            de Saúde e psicóloga clínica em Recife. Escolhi a Psicologia porque
-            acredito na palavra como lugar de cuidado e em uma prática ética,
-            política e social, que reconhece cada pessoa para além.
-          </p>
-          <p>
-            Busco transformar a terapia em um espaço de escuta, acolhimento e
-            construção, onde você possa se sentir à vontade para olhar para sua
-            história, compreender o que vive e construir novos caminhos.
-          </p>
-          <p>
-            Minha atuação é orientada pela Terapia Cognitivo-Comportamental
-            (TCC) em Recife, uma abordagem que busca compreender a relação entre
-            pensamentos, emoções e comportamentos, ajudando você a desenvolver
-            formas mais saudáveis e conscientes de lidar com as situações da
-            vida.
-          </p>
-          <p>
-            Atualmente estou na área clínica, pois acredito que a terapia pode
-            ser um espaço para construir uma vida que faça sentido para você e
-            mais próxima de quem você é, do que valoriza e daquilo que deseja
-            viver.
-          </p>
         </div>
+        <p className="torn-copy">
+          Procurar terapia não precisa significar ter todas as respostas. Às
+          vezes, o começo é só perceber que algo pede cuidado. Nas sessões, você
+          encontra uma escuta ética, humana e respeitosa para falar do que sente,
+          do que repete e do que deseja transformar.
+        </p>
       </section>
 
-      <section className="section concerns" id="atendimento">
+      <section className="section concerns">
         <span className="section-sticker sticker-star" aria-hidden="true" />
         <div className="section-heading">
           <p className="eyebrow">Demandas frequentes</p>
@@ -244,6 +170,7 @@ export default function Home() {
       </section>
 
       <section className="section process" id="processo">
+        <span className="section-sticker sticker-tape" aria-hidden="true" />
         <div className="section-heading">
           <p className="eyebrow">Como funciona</p>
           <h2>
