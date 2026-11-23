@@ -1352,19 +1352,6 @@ details:nth-child(3) {
   display: none;
 }
 
-.hero-handle {
-  bottom: -166px;
-  color: var(--blue);
-  font-family: var(--font-montserrat), Montserrat, Arial, Helvetica, sans-serif;
-  font-size: 1.15rem;
-  font-weight: 700;
-  left: 52%;
-  margin: 0;
-  position: absolute;
-  transform: translateX(-50%);
-  z-index: 8;
-}
-
 .scrap-decor {
   z-index: 2;
 }
@@ -1766,12 +1753,6 @@ details:nth-child(3) {
     right: -76px;
     top: -40px;
     width: 190px;
-  }
-
-  .hero-handle {
-    bottom: -72px;
-    font-size: 0.95rem;
-    left: 50%;
   }
 
   .section {

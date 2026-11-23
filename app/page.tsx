@@ -120,7 +120,6 @@ export default function Home() {
               <span>escuta</span>
               <span>vínculo</span>
             </div>
-            <p className="hero-handle">@psi_rafaellasantana</p>
           </div>
 
           <div className="hero-art" aria-label="Retrato em estética scrapbook">
