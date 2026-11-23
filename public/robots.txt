@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://psirafaellasantana.com.br/sitemap.xml

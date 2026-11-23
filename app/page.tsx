@@ -1,5 +1,6 @@
 const whatsappUrl =
   "https://wa.me/5581999253071?text=Ol%C3%A1%2C%20Rafaella.%20Encontrei%20seu%20site%20e%20gostaria%20de%20marcar%20uma%20consulta%20de%20terapia.";
+const instagramUrl = "https://www.instagram.com/psi_rafaellasantana/";
 
 const steps = [
   {
@@ -69,9 +70,14 @@ export default function Home() {
             <a href="#atendimento">Atendimento</a>
             <a href="#duvidas">Dúvidas</a>
           </div>
-          <a className="nav-cta" href={whatsappUrl}>
-            WhatsApp
-          </a>
+          <div className="nav-actions">
+            <a className="nav-cta" href={whatsappUrl}>
+              WhatsApp
+            </a>
+            <a className="nav-cta nav-instagram" href={instagramUrl}>
+              Instagram
+            </a>
+          </div>
         </nav>
 
         <div className="hero-grid">
@@ -205,8 +211,13 @@ export default function Home() {
         <div className="faq-list">
           {faqs.map((faq) => (
             <details key={faq.question}>
-              <summary>{faq.question}</summary>
-              <p>{faq.answer}</p>
+              <summary>
+                {faq.question}
+                <span className="faq-indicator" aria-hidden="true" />
+              </summary>
+              <div className="faq-answer">
+                <p>{faq.answer}</p>
+              </div>
             </details>
           ))}
         </div>
